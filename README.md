@@ -1,6 +1,9 @@
 # GPX Editor
 
-Corrige tus grabaciones GPX de bici o montaña: paradas, saltos del GPS, horas y velocidades. Funciona en el navegador y en Android.
+EN: Proof that GPX files are easily editable and therefore KOMs ans QOMs are easily achievable.
+ES: Prueba que demuestra que los GPX son fácimente editables y por tanto los KOM/QOM facilmente alcanzables.
+
+Edita tus grabaciones GPX de bici, running o montaña: paradas, saltos del GPS, horas y velocidades. Funciona en el navegador y en Android.
 
 **[Abrir GPX Editor](https://hatedrix.github.io/GPX_editor/)** · **[Descargar para Android](https://github.com/Hatedrix/GPX_editor/releases/latest)** · [Ayuda](https://hatedrix.github.io/GPX_editor/ayuda.html) · [Privacidad](https://hatedrix.github.io/GPX_editor/privacidad.html)
 
