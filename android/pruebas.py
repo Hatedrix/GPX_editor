@@ -240,10 +240,16 @@ def version_final():
         visible = wait('ver la portada', lambda: any('ejemplo' in n[0] for n in nodes()), 30)
     except RuntimeError:
         visible = False
+    ahead = ''
+    for _ in range(20):  # la consulta puede coincidir con un cambio de ventana
+        ahead = front()
+        if PKG in ahead:
+            break
+        time.sleep(.5)
     shot('7_version_final')
     crash = sh("logcat -d -s AndroidRuntime:E", check=False)
     flags = sh(f"dumpsys package {PKG} | grep -E 'flags=|versionName'")
-    test('versión final firmada', PKG in front() and 'FATAL' not in crash and visible and 'DEBUGGABLE' not in flags, f'visible: {visible}\n{flags}\n{crash[-600:]}')
+    test('versión final firmada', PKG in ahead and 'FATAL' not in crash and visible and 'DEBUGGABLE' not in flags, f'visible: {visible}, delante: {ahead}\n{flags}\n{crash[-600:]}')
 
 
 sh('settings put global window_animation_scale 0', check=False)
