@@ -1,7 +1,8 @@
 # GPX Editor
 
-EN: Proof that GPX files are easily editable and therefore KOMs ans QOMs are easily achievable.
-ES: Prueba que demuestra que los GPX son fácimente editables y por tanto los KOM/QOM facilmente alcanzables.
+[![EN](https://flagcdn.com/w20/gb.png) EN]: Proof that GPX files are easily editable and therefore KOMs ans QOMs are easily achievable.
+
+[![ES](https://flagcdn.com/w20/es.png) ES]: Prueba que demuestra que los GPX son fácimente editables y por tanto los KOM/QOM facilmente alcanzables.
 
 Edita tus grabaciones GPX de bici, running o montaña: paradas, saltos del GPS, horas y velocidades. Funciona en el navegador y en Android.
 
