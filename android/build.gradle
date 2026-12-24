@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application' version '9.5.3'
+}
+
+android {
+    namespace = 'io.github.hatedrix.gpxeditor'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'io.github.hatedrix.gpxeditor'
+        minSdk = 26
+        targetSdk = 36
+        // Android solo instala una versión encima de otra si versionCode es mayor.
+        versionCode = 1
+        versionName = '1.0.0'
+    }
+
+    // La app lleva dentro la misma web que se publica.
+    sourceSets {
+        main {
+            assets.srcDir '../app'
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}

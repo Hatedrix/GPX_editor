@@ -1,0 +1,45 @@
+# Crea la APK firmada y la publica en Releases. Se lanza a mano desde la pestaña Actions.
+# Antes hay que subir versionCode y versionName en android/build.gradle.
+name: Publicar APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    env:
+      KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Comprobar la clave y la versión
+        run: |
+          [ -n "$KEYSTORE" ] && [ -n "$KS_PASS" ] || { echo "::error::Faltan los secretos ANDROID_KEYSTORE_BASE64 y ANDROID_KEYSTORE_PASSWORD"; exit 1; }
+          V=$(sed -n "s/.*versionName = '\(.*\)'.*/\1/p" android/build.gradle)
+          if gh release view "v$V" >/dev/null 2>&1; then echo "::error::La versión $V ya está publicada: cambia versionCode y versionName"; exit 1; fi
+          echo "V=$V" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: 9.6.0
+          cache-disabled: true
+      - run: gradle --no-daemon assembleRelease
+        working-directory: android
+      - name: Firmar
+        run: |
+          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/clave.p12"
+          BT=$(ls -d $ANDROID_HOME/build-tools/36.* | sort -V | tail -1)
+          $BT/apksigner sign --ks "$RUNNER_TEMP/clave.p12" --ks-type PKCS12 --ks-pass env:KS_PASS --out "GPX-Editor-$V.apk" android/build/outputs/apk/release/*-unsigned.apk
+          rm "$RUNNER_TEMP/clave.p12"
+          $BT/apksigner verify --print-certs "GPX-Editor-$V.apk"
+      - name: Publicar
+        run: gh release create "v$V" "GPX-Editor-$V.apk" --target "$GITHUB_SHA" --title "GPX Editor $V" --notes "Descarga el archivo .apk y ábrelo en el móvil. Necesita Android 8 o superior."

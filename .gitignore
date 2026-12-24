@@ -1,0 +1,29 @@
+# Rutas personales: contienen ubicaciones reales
+*.gpx
+*.fit
+*.tcx
+rutas_ejemplo/
+
+# App de Android
+/android/build/
+/android/.gradle/
+*.apk
+*.aab
+
+# Claves y configuración local
+*.keystore
+*.jks
+*.p12
+*.pem
+.env
+.env.*
+local.properties
+
+# Sistema, editores y temporales
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

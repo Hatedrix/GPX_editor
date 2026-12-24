@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://www.ign.es; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ayuda · GPX Editor</title>
+    <meta name="description" content="Cómo corregir una grabación GPX con GPX Editor.">
+    <link rel="icon" href="icons/favicon.png">
+    <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+<main>
+<p><a href="./">← Volver al editor</a></p>
+<h1>Ayuda</h1>
+<h2>Corregir una grabación</h2>
+<ol>
+<li>Descarga el GPX de tu actividad desde tu reloj o tu servicio de deporte y ábrelo con <strong>Abrir</strong>.</li>
+<li>En <strong>Problemas</strong> verás lo que se ha detectado. Cada problema trae una corrección propuesta; puedes aplicarlas una a una o todas a la vez.</li>
+<li>En <strong>Tramos</strong> puedes cambiar velocidades. Elige uno o varios tramos y escribe la velocidad.</li>
+<li>En <strong>Guardar</strong> compara el antes y el ahora, y descarga el GPX corregido.</li>
+</ol>
+<p>Tu archivo original no se modifica: se descarga uno nuevo. Todo se puede deshacer con ↶.</p>
+<h2>Qué se detecta</h2>
+<ul>
+<li><strong>Saltos del GPS:</strong> el recorrido avanza a una velocidad imposible.</li>
+<li><strong>Horas repetidas o desordenadas:</strong> varios puntos con la misma hora, o con una anterior a la del punto previo.</li>
+<li><strong>Puntos sin hora:</strong> se estima con los puntos vecinos.</li>
+<li><strong>Paradas:</strong> 20 segundos o más sin moverte del sitio. No son un error, así que se conservan. Si cambias o quitas una, se borran los puntos grabados durante ella, con su pulso.</li>
+</ul>
+<h2>Velocidades</h2>
+<ul>
+<li>La velocidad de cada tramo es la velocidad en movimiento, sin contar las paradas.</li>
+<li>La <strong>velocidad sugerida</strong> es una estimación orientativa según la pendiente. Ajústala con tu velocidad en llano, en <strong>Guardar › Ajustes</strong>.</li>
+<li>Al cambiar un tramo, los siguientes solo se adelantan o se retrasan.</li>
+<li>Para elegir varios tramos, usa las casillas o los botones Subidas, Bajadas y Llanos. En ordenador también sirven Ctrl y Mayús.</li>
+</ul>
+<h2>Desnivel</h2>
+<p>Se calcula suavizando la altitud para quitar el ruido del GPS. Es normal que no coincida exactamente con el de otras aplicaciones.</p>
+<h2>Instalarla y usarla sin conexión</h2>
+<p>En el móvil, abre el menú del navegador y elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>. Después de abrirla una vez con conexión, el editor funciona sin ella. El mapa de fondo sí necesita conexión.</p>
+<h2>App de Android</h2>
+<p><a href="https://github.com/Hatedrix/GPX_editor/releases/latest">Descarga la última versión</a>: baja el archivo que termina en <strong>.apk</strong> y ábrelo en el móvil. Necesita Android 8 o superior. Como no viene de Google Play, Android te pedirá permiso para instalarla.</p>
+<p>Hace lo mismo que la web y además abre los GPX desde otras apps: toca el archivo y elige <strong>GPX Editor</strong>, o envíaselo con <strong>Compartir</strong>. Para mandar el resultado a otra app, usa <strong>Compartir GPX</strong> en la pestaña Guardar.</p>
+<p>La app y la web guardan las rutas por separado: lo que edites en una no aparece en la otra.</p>
+<h2>Archivos admitidos</h2>
+<p>Grabaciones GPX con hora en sus puntos. Si el archivo está dañado, se intenta reparar y se avisa. Las rutas planificadas, sin horas, no se pueden editar.</p>
+<p><a href="privacidad.html">Privacidad</a></p>
+</main>
+</body>
+</html>
