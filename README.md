@@ -1,12 +1,14 @@
 # GPX Editor
 
-[![EN](https://flagcdn.com/w20/gb.png) EN]: Proof that GPX files are easily editable and therefore KOMs ans QOMs are easily achievable.
+[![EN](https://flagcdn.com/w20/gb.png) EN]: Proof that GPX files are easily editable and therefore KOMs and QOMs are easily achievable.
 
 [![ES](https://flagcdn.com/w20/es.png) ES]: Prueba que demuestra que los GPX son fácimente editables y por tanto los KOM/QOM facilmente alcanzables.
 
 Edita tus grabaciones GPX de bici, running o montaña: paradas, saltos del GPS, horas y velocidades. Funciona en el navegador y en Android.
 
-**[Abrir GPX Editor](https://hatedrix.github.io/GPX_editor/)** · **[Descargar para Android](https://github.com/Hatedrix/GPX_editor/releases/latest)** · [Ayuda](https://hatedrix.github.io/GPX_editor/ayuda.html) · [Privacidad](https://hatedrix.github.io/GPX_editor/privacidad.html)
+** [Abrir GPX Editor](https://hatedrix.github.io/GPX_editor/)** · **[Descargar para Android](https://github.com/Hatedrix/GPX_editor/releases/latest)** 
+
+[Ayuda](https://hatedrix.github.io/GPX_editor/ayuda.html) · [Privacidad](https://hatedrix.github.io/GPX_editor/privacidad.html)
 
 Gratis y sin cuenta. Los archivos GPX no salen de tu dispositivo.
 
@@ -22,6 +24,7 @@ Gratis y sin cuenta. Los archivos GPX no salen de tu dispositivo.
 ## Qué hace
 
 - Detecta saltos del GPS, horas repetidas o desordenadas y puntos sin hora, y propone cómo corregirlos.
+- Aumenta o reduce la velocidad de los tramos a gusto del usuario.
 - Muestra las paradas y permite acortarlas o quitarlas.
 - Divide la ruta en tramos por pendiente.
 - Repara archivos GPX dañados cuando es posible.
