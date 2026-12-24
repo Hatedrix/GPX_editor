@@ -38,21 +38,6 @@ Descarga el archivo `.apk` de la [última versión](https://github.com/Hatedrix/
 
 Hace lo mismo que la web y además abre y comparte archivos GPX con otras apps.
 
-## Desarrollo
-
-La web no necesita compilarse. Para probarla en local, con Python:
-
-```
-python -m http.server 8080 --bind 127.0.0.1 --directory app
-```
-
-Después, abre `http://localhost:8080/`.
-
-- `app/`: la aplicación web. Cada cambio en `main` se publica solo. Los archivos nuevos se añaden también a `ASSETS`, en `app/sw.js`.
-- `android/`: la app de Android, que incluye la misma web. GitHub la compila y la prueba en emuladores cuando cambia.
-
-Para publicar otra versión de la APK, sube `versionCode` y `versionName` en `android/build.gradle` y lanza **Publicar APK** en la pestaña **Actions**.
-
 ## Errores y sugerencias
 
 Escríbelos en [Issues](https://github.com/Hatedrix/GPX_editor/issues). Son públicos: no adjuntes una ruta que empiece o termine en tu casa.
